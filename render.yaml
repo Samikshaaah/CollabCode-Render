@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: collabcode
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix Server ci && npm --prefix Client ci --include=dev && npm --prefix Client run build
+    startCommand: npm --prefix Server start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.1"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: MONGO_URI
+        sync: false
+      - key: JUDGE0_BASE_URL
+        value: https://judge0-ce.p.rapidapi.com
+      - key: JUDGE0_API_KEY
+        sync: false
