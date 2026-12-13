@@ -34,15 +34,15 @@ router.post("/", authMiddleware, async (req, res) => {
     const base = process.env.JUDGE0_BASE_URL?.trim().replace(/\/+$/, "");
     const key = process.env.JUDGE0_API_KEY?.trim();
     const url = URL.parse(base);
-    const demo = base === "https://ce.judge0.com" && process.env.NODE_ENV !== "production";
-    if (!url || url.protocol !== "https:" || (!demo && !key)) {
+    const isPublicCE = base === "https://ce.judge0.com";
+    if (!url || url.protocol !== "https:" || (!isPublicCE && !key)) {
         return fail(503, "Judge0 is not configured.");
     }
     const headers = { "Content-Type": "application/json" };
     if (url.hostname.endsWith(".rapidapi.com")) {
         headers["X-RapidAPI-Key"] = key;
         headers["X-RapidAPI-Host"] = url.hostname;
-    } else if (key && !demo) {
+    } else if (!isPublicCE) {
         headers["X-Auth-Token"] = key;
     }
 

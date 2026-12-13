@@ -45,6 +45,31 @@ test("auth, validation and missing credentials", async () => {
     finally { process.env.JUDGE0_API_KEY = key; }
 });
 
+test("production public CE submits and polls without forwarding credentials", async t => {
+    const originalBase = process.env.JUDGE0_BASE_URL;
+    const originalKey = process.env.JUDGE0_API_KEY;
+    t.after(() => {
+        process.env.JUDGE0_BASE_URL = originalBase;
+        process.env.JUDGE0_API_KEY = originalKey;
+    });
+    delete process.env.JUDGE0_API_KEY;
+    const requests = [];
+    t.mock.method(global, "fetch", async (url, options) => {
+        requests.push([new URL(url).origin, options.method, Object.keys(options.headers)]);
+        return Response.json(options.method === "POST" ? { token: "abc" } : { status: { id: 3 } });
+    });
+    process.env.JUDGE0_BASE_URL = "https://ce.judge0.com.example.org";
+    assert.equal((await post(valid)).status, 503);
+    const publicUrl = "https://ce.judge0.com";
+    process.env.JUDGE0_BASE_URL = publicUrl + "/";
+    assert.equal((await post(valid, "/compile", "")).status, 401);
+    assert.equal((await post(valid)).status, 200);
+    process.env.JUDGE0_API_KEY = "unused-provider-key";
+    assert.equal((await post(valid)).status, 200);
+    assert.deepEqual(requests, ["POST", "GET", "POST", "GET"].map(method =>
+        [publicUrl, method, ["Content-Type"]]));
+});
+
 test("network, provider, quota, timeout and invalid token failures", async t => {
     const mock = t.mock.method(global, "fetch", async () => { throw new Error("offline"); });
     assert.equal((await post(valid)).status, 502);

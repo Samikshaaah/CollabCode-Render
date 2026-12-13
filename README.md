@@ -7,11 +7,13 @@ CollabCode uses React and CodeMirror, Express, MongoDB Atlas, Socket.IO and Judg
 1. Install dependencies with `npm --prefix Server ci` and `npm --prefix Client ci --include=dev`.
 2. If Server/.env does not exist, copy [Server/.env.example](Server/.env.example) to Server/.env. Otherwise add the missing entries and keep existing values.
 3. Set `MONGO_URI` to the Atlas connection string with database credentials. Allow your development IP in Atlas. Set `JWT_SECRET` to a private random value, for example generated with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Use `JWT_EXPIRES_IN=1d`, `PORT=5000` and `CLIENT_URL=http://localhost:3000`.
-4. Subscribe to [Judge0 CE on RapidAPI](https://rapidapi.com/judge0-official/api/judge0-ce). Set `JUDGE0_BASE_URL=https://judge0-ce.p.rapidapi.com` and set `JUDGE0_API_KEY` to the application's RapidAPI key. The server derives the RapidAPI host from the URL. For a private HTTPS Judge0 CE instance using X-Auth-Token, supply its base URL and token instead. Use a trusted URL because the server sends credentials there.
+4. Set `JUDGE0_BASE_URL=https://ce.judge0.com` in Server/.env. Leave `JUDGE0_API_KEY` unset. Restart Express after changing the environment.
 5. Run `npm --prefix Server start` and `npm --prefix Client start` in separate terminals. Open http://localhost:3000. For a different development server address, set `REACT_APP_BACKEND_URL` in Client/.env. Production always uses the current origin.
 6. Register or log in, create and join a room, choose a language, enter code and optional standard input, then click Run. For Java use `public class Main`.
 
-For disposable examples only, development and test mode allow the exact public URL `https://ce.judge0.com` without a key. It can be slow or unavailable. Source and input are sent to the configured service. Keep credentials and sensitive data out of submissions. Never put server secrets in React variables or commit .env files.
+The public Judge0 CE endpoint works without credentials in development and production. It can be slow, rate-limited or unavailable. Source code and input leave your server. Use only non-sensitive examples. CollabCode still requires a signed-in user to run code.
+
+For a different provider, set a trusted HTTPS base URL and `JUDGE0_API_KEY` on the server. RapidAPI hosts use RapidAPI headers. Private instances use X-Auth-Token. The public endpoint ignores any leftover key. Never put secrets in React variables or commit .env files.
 
 ## Execution
 
@@ -35,13 +37,13 @@ The offline server tests use database and Judge0 test doubles with real HTTP and
 
 ## Deploy as one Render Web Service
 
-For the [Blueprint](https://render.com/docs/blueprint-spec) option, select **New → Blueprint** and connect the repository. Review [render.yaml](render.yaml), enter the Atlas URI and RapidAPI key when prompted, then apply. The Blueprint selects a free web service, generates a production JWT secret and uses Render's assigned URL for the client origin. Complete steps 5 and 6 below. Set CLIENT_URL explicitly if using a custom domain.
+For the [Blueprint](https://render.com/docs/blueprint-spec) option, select **New → Blueprint** and connect the repository. Review [render.yaml](render.yaml), enter only the Atlas URI when prompted, then apply. The Blueprint selects a free web service, generates a production JWT secret and uses Render's assigned URL for the client origin. Complete steps 5 and 6 below. Set CLIENT_URL explicitly if using a custom domain.
 
 For manual setup, follow these steps.
 
 1. Push this directory to a private Git repository with both folders and both lockfiles. Check that .env, node_modules, Server/temp and Client/build are excluded.
 2. In [Render Web Services](https://render.com/docs/web-services), choose **New → Web Service**, connect the repository, select Node and leave Root Directory empty. Use a single instance for the in-memory Socket.IO rooms.
 3. Set Build Command to `npm --prefix Server ci && npm --prefix Client ci --include=dev && npm --prefix Client run build`. Set Start Command to `npm --prefix Server start`. Use `/` as the health check path.
-4. Add environment variables in the Render dashboard. Use `NODE_VERSION=24.14.1`, `NODE_ENV=production`, `JWT_EXPIRES_IN=1d`, production `MONGO_URI`, a new `JWT_SECRET`, `JUDGE0_BASE_URL` and `JUDGE0_API_KEY`. Set `CLIENT_URL` to the exact public HTTPS origin without a trailing slash. Confirm it once Render assigns the URL. Let Render supply PORT. No frontend environment variables are required.
+4. Add environment variables in the Render dashboard. Use `NODE_VERSION=24.14.1`, `NODE_ENV=production`, `JWT_EXPIRES_IN=1d`, production `MONGO_URI`, a new `JWT_SECRET` and `JUDGE0_BASE_URL=https://ce.judge0.com`. For an existing service, replace the old RapidAPI URL, remove `JUDGE0_API_KEY` and redeploy. Set `CLIENT_URL` to the exact public HTTPS origin without a trailing slash. Confirm it once Render assigns the URL. Let Render supply PORT. No frontend environment variables are required.
 5. Allow the service's [outbound IP ranges](https://render.com/docs/outbound-ip-addresses) in Atlas Network Access. Redeploy after configuration changes. The server connects to MongoDB before listening.
 6. Open the HTTPS URL, sign in from two browser sessions, join one room, verify edits in both directions, reload the editor URL and run a program with input. Confirm logout blocks protected requests. Verify provider usage and quota before inviting users.
