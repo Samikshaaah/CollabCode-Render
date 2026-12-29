@@ -36,6 +36,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes); 
 app.use("/api/rooms", roomRoutes);
 app.use("/compile", compile);
+app.use("/api", require("./routes/debugging"));
 
 const frontendPath = path.join(__dirname, "../Client/build");
 app.use(express.static(frontendPath));
@@ -51,6 +52,8 @@ const io = new Server(server, {
         credentials: true
     }
 });
+// Only announce changes. Clients must recheck room membership to read the snapshot.
+app.set("notifyHints", roomId => io.to(roomId).emit("room-hints-changed", { roomId }));
 // SOCKET.IO JWT AUTHENTICATION
 io.use(async (socket, next) => {
     try {
@@ -102,6 +105,7 @@ io.on("connection", (socket) => {
 
     socket.on("join-room", async ({ roomId }) => {
         try {
+            if (typeof roomId !== "string") return socket.emit("room-error", { message: "Invalid room." });
             // Check whether the room exists and the user is a participant
             const room = await Room.findOne({
                 roomId: roomId,

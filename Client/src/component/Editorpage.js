@@ -79,11 +79,10 @@ useEffect(() => {
             socket.on("connect_error", handleError);
             socket.on("connect_failed", handleError);
             socket.on("room-error", handleRoomError);
-            // Join the room
-            socket.emit("join-room", {
-                roomId,
-                
-            });
+            // Socket.IO drops room membership on disconnect.
+            const join = () => socket.emit("join-room", { roomId });
+            socket.on("connect", join);
+            if (socket.connected) join();
 
             // When another user joins
             socket.on("joined-room", ({ clients, username, socketId }) => {
@@ -95,7 +94,8 @@ useEffect(() => {
 
                 SetClients(clients);
 
-                // Synchronize editor code
+                // Only an existing peer should initialize the joining editor.
+                if (socket.id !== clients[0]?.socketId || socketId === socket.id) return;
                 socket.emit("sync-code", {
                     code: codeRef.current,
                     socketId

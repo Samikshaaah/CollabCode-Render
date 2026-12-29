@@ -45,7 +45,7 @@ router.post("/join", authMiddleware, async (req, res) => {
         const { roomId } = req.body;
 
         // Check Room ID
-        if (!roomId) {
+        if (typeof roomId !== "string" || !roomId.trim()) {
             return res.status(400).json({
                 message: "Please provide Room ID"
             });

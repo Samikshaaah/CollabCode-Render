@@ -1,0 +1,14 @@
+.test-panel { max-width: 54rem; margin-top: 1rem; font-size: .95rem; }
+.test-panel label { width: 100%; display: block; }
+.test-panel textarea, .test-panel input:not([type=checkbox]) {
+  width: 100%; display: block; margin: .4rem 0; padding: .6rem;
+  color: white; background: #191d29; border: 1px solid #636b80; border-radius: .4rem;
+  font: .95rem monospace;
+}
+.test-panel p, .test-panel small { color: #c0cadd; display: block; }
+.test-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .6rem; }
+.test-panel pre { max-height: 9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.test-hints { background: #282a36; border-left: 3px solid #61e3cd; padding: 1rem; }
+.test-hints article { margin: .8rem 0; overflow-wrap: anywhere; }
+.test-hints label { margin-top: .5rem; }
+@media (max-width: 600px) { .test-row { flex-direction: column; align-items: start; } }

@@ -1,0 +1,407 @@
+[
+  {
+    "id": "KB001",
+    "title": "Array Index Out of Bounds",
+    "category": "Arrays",
+    "language": "General",
+    "content": "An array index out of bounds error occurs when a program attempts to access an element outside the valid range of an array or list. In zero-based indexing, an array containing N elements has valid non-negative indices from 0 to N-1.",
+    "commonMistake": "Accessing an element at index N in an array of size N.",
+    "debuggingStrategy": "Check the length of the array and compare it with the largest index accessed by the program."
+  },
+  {
+    "id": "KB002",
+    "title": "Off-by-One Error",
+    "category": "Loops",
+    "language": "General",
+    "content": "An off-by-one error occurs when a loop performs one more or one fewer iteration than intended. This commonly happens due to incorrect starting positions, ending positions or comparison operators.",
+    "commonMistake": "Using less than or equal to instead of less than when traversing an array from index zero.",
+    "debuggingStrategy": "Manually trace the first and last iterations of the loop and verify how many times the loop executes."
+  },
+  {
+    "id": "KB003",
+    "title": "Binary Search Termination Condition",
+    "category": "Binary Search",
+    "language": "General",
+    "content": "Binary search repeatedly divides a sorted search space into smaller parts. When using inclusive lower and upper boundaries, the algorithm must examine the remaining candidate when both boundaries become equal.",
+    "commonMistake": "Terminating the search when low becomes equal to high without checking the final candidate.",
+    "debuggingStrategy": "Trace the low, high and mid values using a single-element array or a target located at the final position."
+  },
+  {
+    "id": "KB004",
+    "title": "Missing Recursion Base Case",
+    "category": "Recursion",
+    "language": "General",
+    "content": "A recursive function requires a terminating condition called a base case. Each recursive call should make progress toward that condition. Missing or unreachable base cases can cause excessive recursion and stack overflow.",
+    "commonMistake": "Calling a recursive function repeatedly without reducing the problem size.",
+    "debuggingStrategy": "Identify the smallest valid input and verify that the function returns without making another recursive call."
+  },
+  {
+    "id": "KB005",
+    "title": "Division by Zero in Python",
+    "category": "Arithmetic",
+    "language": "Python",
+    "content": "Python raises a ZeroDivisionError when a program divides a number by zero. This can occur when calculating averages, ratios or percentages if the denominator becomes zero.",
+    "commonMistake": "Calculating an average without checking whether the number of observations is zero.",
+    "debuggingStrategy": "Trace the denominator and identify the input conditions under which it becomes zero."
+  },
+  {
+    "id": "KB006",
+    "title": "Infinite loop and time limit exceeded",
+    "category": "Loops",
+    "language": "General",
+    "content": "A loop needs progress toward a stopping condition.",
+    "commonMistake": "A continue path skips the counter update.",
+    "debuggingStrategy": "Write down the state before and after each branch for a tiny input."
+  },
+  {
+    "id": "KB007",
+    "title": "Empty input and missing elements",
+    "category": "Arrays",
+    "language": "General",
+    "content": "An empty sequence has no first or last item.",
+    "commonMistake": "Initializing a running maximum from the first item before checking length.",
+    "debuggingStrategy": "Decide what the specification expects when the size is zero."
+  },
+  {
+    "id": "KB008",
+    "title": "Maximum of negative numbers",
+    "category": "Arrays",
+    "language": "General",
+    "content": "The initial maximum must allow every valid input to win.",
+    "commonMistake": "Starting at zero hides every negative candidate.",
+    "debuggingStrategy": "Trace a sequence containing only negative values."
+  },
+  {
+    "id": "KB009",
+    "title": "Unsorted binary search input",
+    "category": "Search",
+    "language": "General",
+    "content": "Binary search discards a region based on ordering or a monotone predicate.",
+    "commonMistake": "Searching an unsorted collection as though it were sorted.",
+    "debuggingStrategy": "Check whether discarding half can lose a target."
+  },
+  {
+    "id": "KB010",
+    "title": "Duplicate values in binary search",
+    "category": "Search",
+    "language": "General",
+    "content": "Finding any match differs from finding a boundary of equal items.",
+    "commonMistake": "Returning the first midpoint that matches when the leftmost occurrence is required.",
+    "debuggingStrategy": "Trace three equal neighbors and record which side still contains a valid answer."
+  },
+  {
+    "id": "KB011",
+    "title": "Repeated visits in breadth first search",
+    "category": "Graphs",
+    "language": "General",
+    "content": "A cyclic graph may offer several paths to the same vertex.",
+    "commonMistake": "Enqueuing neighbors before recording discovery leads to duplicates.",
+    "debuggingStrategy": "List the queue after each edge of a triangle."
+  },
+  {
+    "id": "KB012",
+    "title": "Disconnected graph traversal",
+    "category": "Graphs",
+    "language": "General",
+    "content": "One traversal visits only nodes reachable from its starting point.",
+    "commonMistake": "Counting all vertices after exploring just one component.",
+    "debuggingStrategy": "Trace two isolated pairs and mark reachable vertices."
+  },
+  {
+    "id": "KB013",
+    "title": "Shortest path with weighted edges",
+    "category": "Graphs",
+    "language": "General",
+    "content": "Breadth first search minimizes edge count in an unweighted graph.",
+    "commonMistake": "Assuming fewer hops always means lower total weight.",
+    "debuggingStrategy": "Compare one costly edge to a cheap two-edge route."
+  },
+  {
+    "id": "KB014",
+    "title": "Repeated recursive subproblems",
+    "category": "Dynamic programming",
+    "language": "General",
+    "content": "Repeated calls with the same state can multiply runtime.",
+    "commonMistake": "Recomputing the same Fibonacci subproblem on both branches.",
+    "debuggingStrategy": "Draw a small call tree and mark identical arguments."
+  },
+  {
+    "id": "KB015",
+    "title": "Incomplete memoization key",
+    "category": "Dynamic programming",
+    "language": "General",
+    "content": "A cached answer depends on every independent input to its state.",
+    "commonMistake": "Caching by item index while ignoring remaining capacity.",
+    "debuggingStrategy": "Compare two calls with the same index but different budgets."
+  },
+  {
+    "id": "KB016",
+    "title": "Case and whitespace mismatch",
+    "category": "Strings",
+    "language": "General",
+    "content": "Exact string comparison includes character case and whitespace.",
+    "commonMistake": "Treating leading spaces or uppercase letters as equivalent without checking the specification.",
+    "debuggingStrategy": "Compare lengths and the first differing characters."
+  },
+  {
+    "id": "KB017",
+    "title": "Unexpected output formatting",
+    "category": "Output",
+    "language": "General",
+    "content": "Judges compare printed output with the required representation.",
+    "commonMistake": "Debug labels or trailing spaces change the answer.",
+    "debuggingStrategy": "Inspect a quoted representation of each output line."
+  },
+  {
+    "id": "KB018",
+    "title": "Floating point equality",
+    "category": "Arithmetic",
+    "language": "General",
+    "content": "Binary floating point may approximate decimal fractions.",
+    "commonMistake": "Expecting repeated decimal additions to equal an exact decimal.",
+    "debuggingStrategy": "Inspect more digits and check the required precision."
+  },
+  {
+    "id": "KB019",
+    "title": "Prefix sum boundary mistake",
+    "category": "Arrays",
+    "language": "General",
+    "content": "Range sums depend on whether the prefix includes the current element.",
+    "commonMistake": "Mixing inclusive and exclusive prefix definitions.",
+    "debuggingStrategy": "Label each prefix with the elements it represents and trace a one-element interval."
+  },
+  {
+    "id": "KB020",
+    "title": "Sliding window with negative numbers",
+    "category": "Arrays",
+    "language": "General",
+    "content": "A sum can decrease when expanding a window with negative entries.",
+    "commonMistake": "Using a monotonic shrinking rule for mixed signs.",
+    "debuggingStrategy": "Trace a positive number followed by a larger negative value."
+  },
+  {
+    "id": "KB021",
+    "title": "Frequency count reset",
+    "category": "Hashing",
+    "language": "General",
+    "content": "A frequency table accumulates occurrences per distinct key.",
+    "commonMistake": "Overwriting the count each time a duplicate appears.",
+    "debuggingStrategy": "Record the table after each element of a repeated sequence."
+  },
+  {
+    "id": "KB022",
+    "title": "Unbalanced brackets and empty stack",
+    "category": "Stacks",
+    "language": "General",
+    "content": "A closing delimiter needs the corresponding most recent open delimiter.",
+    "commonMistake": "Popping an empty stack or ignoring remaining opening brackets.",
+    "debuggingStrategy": "Trace a string starting with a closing bracket and one ending with an open bracket."
+  },
+  {
+    "id": "KB023",
+    "title": "Backtracking state restoration",
+    "category": "Recursion",
+    "language": "General",
+    "content": "Sibling recursive branches should begin with equivalent parent state.",
+    "commonMistake": "Leaving a chosen element marked after a failed branch.",
+    "debuggingStrategy": "Compare state before entering and after leaving one branch."
+  },
+  {
+    "id": "KB024",
+    "title": "Quadratic loops on large inputs",
+    "category": "Performance",
+    "language": "General",
+    "content": "Two full traversals nested inside each other can exceed a time limit.",
+    "commonMistake": "Testing only tiny examples with a pairwise scan.",
+    "debuggingStrategy": "Count comparisons for n and twice n and compare to input constraints."
+  },
+  {
+    "id": "KB025",
+    "title": "Multiple test cases share stale state",
+    "category": "Input",
+    "language": "General",
+    "content": "Independent examples need independent accumulators.",
+    "commonMistake": "Carrying totals or visited nodes from the previous example.",
+    "debuggingStrategy": "Run the second example alone and compare its result."
+  },
+  {
+    "id": "KB026",
+    "title": "TypeError combining strings and integers",
+    "category": "Types",
+    "language": "Python",
+    "content": "Python input returns text even when the user enters digits.",
+    "commonMistake": "Adding a string to an integer produces a TypeError.",
+    "debuggingStrategy": "Trace the type of each operand immediately before addition."
+  },
+  {
+    "id": "KB027",
+    "title": "ValueError invalid literal for int",
+    "category": "Input",
+    "language": "Python",
+    "content": "Integer conversion requires a compatible numeric string.",
+    "commonMistake": "Passing a line containing several space-separated values as one integer.",
+    "debuggingStrategy": "Inspect the raw line and the number of tokens expected."
+  },
+  {
+    "id": "KB028",
+    "title": "NameError variable is not defined",
+    "category": "Names",
+    "language": "Python",
+    "content": "A name must resolve in the current scope before use.",
+    "commonMistake": "Assigning a variable only inside an optional branch.",
+    "debuggingStrategy": "Trace a path that skips that assignment and compare spelling."
+  },
+  {
+    "id": "KB029",
+    "title": "KeyError missing dictionary key",
+    "category": "Hashing",
+    "language": "Python",
+    "content": "Direct dictionary lookup requires an existing key.",
+    "commonMistake": "Reading a frequency before the first occurrence was recorded.",
+    "debuggingStrategy": "List the keys just before the failed lookup."
+  },
+  {
+    "id": "KB030",
+    "title": "Aliased rows in a nested list",
+    "category": "Arrays",
+    "language": "Python",
+    "content": "Repeated references to one mutable list share its changes.",
+    "commonMistake": "Multiplying a row reference to build a matrix.",
+    "debuggingStrategy": "Change a single cell and inspect the other rows and their identities."
+  },
+  {
+    "id": "KB031",
+    "title": "Unexpected None after sorting",
+    "category": "Functions",
+    "language": "Python",
+    "content": "In-place list operations such as sort mutate the list and return None.",
+    "commonMistake": "Assigning the result of sort back to the list variable.",
+    "debuggingStrategy": "Compare the original list and the method return value separately."
+  },
+  {
+    "id": "KB032",
+    "title": "IndentationError and inconsistent blocks",
+    "category": "Syntax",
+    "language": "Python",
+    "content": "Python indentation determines statement grouping.",
+    "commonMistake": "Mixing tabs and spaces or failing to indent a block.",
+    "debuggingStrategy": "Show invisible characters and compare sibling indentation."
+  },
+  {
+    "id": "KB033",
+    "title": "EOFError when reading input",
+    "category": "Input",
+    "language": "Python",
+    "content": "Reading past the final input line raises EOFError.",
+    "commonMistake": "Assuming every value occupies a separate line.",
+    "debuggingStrategy": "Count input calls and compare with available lines."
+  },
+  {
+    "id": "KB034",
+    "title": "NullPointerException on object access",
+    "category": "Objects",
+    "language": "Java",
+    "content": "A null reference has no instance methods or fields.",
+    "commonMistake": "Creating an array of references and assuming every element is initialized.",
+    "debuggingStrategy": "Trace the receiver of the first failing method call."
+  },
+  {
+    "id": "KB035",
+    "title": "String identity and content equality",
+    "category": "Strings",
+    "language": "Java",
+    "content": "Reference equality compares object identity for Java strings.",
+    "commonMistake": "Comparing two separately constructed strings by identity.",
+    "debuggingStrategy": "Check whether two different objects can contain the same characters."
+  },
+  {
+    "id": "KB036",
+    "title": "Scanner nextLine reads an empty line",
+    "category": "Input",
+    "language": "Java",
+    "content": "Token reads can leave the rest of the line unconsumed.",
+    "commonMistake": "Reading a full line immediately after a number and expecting the following line.",
+    "debuggingStrategy": "Locate the scanner cursor after each read."
+  },
+  {
+    "id": "KB037",
+    "title": "ArithmeticException integer division by zero",
+    "category": "Arithmetic",
+    "language": "Java",
+    "content": "An integer divisor of zero triggers ArithmeticException.",
+    "commonMistake": "Calculating a ratio for an empty group.",
+    "debuggingStrategy": "Inspect the denominator at the failing operation."
+  },
+  {
+    "id": "KB038",
+    "title": "Integer division loses fractions",
+    "category": "Arithmetic",
+    "language": "Java",
+    "content": "Integer operands perform integer division before assignment to a double.",
+    "commonMistake": "Assuming the destination type determines division precision.",
+    "debuggingStrategy": "Trace the operand types and the intermediate quotient."
+  },
+  {
+    "id": "KB039",
+    "title": "scanf argument and format mismatch",
+    "category": "Input",
+    "language": "C",
+    "content": "A conversion must receive a pointer to a compatible destination.",
+    "commonMistake": "Passing an integer value where scanf expects an address.",
+    "debuggingStrategy": "Compare each conversion specifier with the corresponding argument type."
+  },
+  {
+    "id": "KB040",
+    "title": "Missing null terminator",
+    "category": "Strings",
+    "language": "C",
+    "content": "C string operations read until a null character.",
+    "commonMistake": "Filling the entire character buffer with data and leaving no terminator.",
+    "debuggingStrategy": "Count data bytes and storage needed to mark the end."
+  },
+  {
+    "id": "KB041",
+    "title": "Segmentation fault from invalid pointer",
+    "category": "Memory",
+    "language": "C",
+    "content": "Dereferencing an invalid pointer has undefined behavior.",
+    "commonMistake": "Using an uninitialized pointer as a destination.",
+    "debuggingStrategy": "Identify the lifetime and storage of the referenced object."
+  },
+  {
+    "id": "KB042",
+    "title": "Truncating integer division in C",
+    "category": "Arithmetic",
+    "language": "C",
+    "content": "Integer division discards the fractional part before later conversion.",
+    "commonMistake": "Storing an integer quotient in a float and expecting a fraction.",
+    "debuggingStrategy": "Trace the types at the division operator."
+  },
+  {
+    "id": "KB043",
+    "title": "Vector capacity and size",
+    "category": "Arrays",
+    "language": "Cpp",
+    "content": "Reserved capacity does not create vector elements.",
+    "commonMistake": "Indexing reserved but nonexistent elements.",
+    "debuggingStrategy": "Compare size and capacity immediately before access."
+  },
+  {
+    "id": "KB044",
+    "title": "Iterator invalidation after vector changes",
+    "category": "Memory",
+    "language": "Cpp",
+    "content": "Reallocation may invalidate iterators and references into a vector.",
+    "commonMistake": "Continuing through a saved iterator after a growth operation.",
+    "debuggingStrategy": "Track operations that may relocate the underlying storage."
+  },
+  {
+    "id": "KB045",
+    "title": "Signed integer multiplication overflow",
+    "category": "Arithmetic",
+    "language": "Cpp",
+    "content": "Overflow in signed integer multiplication is undefined behavior.",
+    "commonMistake": "Assigning a product of int operands to a wider result after multiplication.",
+    "debuggingStrategy": "Estimate the largest intermediate value and identify its operand types."
+  }
+]

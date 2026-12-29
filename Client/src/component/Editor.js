@@ -10,11 +10,14 @@ import Form from 'react-bootstrap/Form';
 import { IoSend } from "react-icons/io5";
 
 import { BACKEND_URL } from "../backend";
+import TestPanel from "./TestPanel";
 
 function Editor({ socketRef, lang, roomId, onCodeChange }) {
   const editorRef = useRef(null);
   const onCodeChangeRef = useRef(onCodeChange);
   const activeRun = useRef(null);
+  const invalidateTests = useRef(null);
+  const [testsEnabled, setTestsEnabled] = useState(false);
   const [input, setInput] = useState("");
   const [isRunning, setIsRunning] = useState(false);
   const [output, setOutput] = useState("");
@@ -35,6 +38,7 @@ function Editor({ socketRef, lang, roomId, onCodeChange }) {
       lineNumbers: true,
     });
     const handleChange = (instance, changes) => {
+      invalidateTests.current?.();
       const { origin } = changes;
       const code = instance.getValue();
       onCodeChangeRef.current(code);
@@ -157,6 +161,13 @@ useEffect(() => {
         </Form.Group>
 
 
+        <details className="text-light px-3 pb-3" onToggle={event => {
+          if (event.currentTarget.open) setTestsEnabled(true);
+        }}>
+          <summary>Test cases &amp; AI hints</summary>
+          {testsEnabled && <TestPanel key={JSON.stringify([roomId, lang])}
+            roomId={roomId} socket={currentSocket} lang={lang} editorRef={editorRef} invalidateTests={invalidateTests} />}
+        </details>
         <style>
           {` 
                     ::placeholder { 
